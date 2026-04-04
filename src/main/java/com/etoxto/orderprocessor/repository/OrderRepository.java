@@ -1,8 +1,10 @@
 package com.etoxto.orderprocessor.repository;
 
-import com.etoxto.orderprocessor.data.entity.OrderEntity;
+import com.etoxto.orderprocessor.entity.OrderEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.UUID;
+
 @Repository
-public interface OrderRepository extends JpaRepository<Long, OrderEntity> {}
+public interface OrderRepository extends JpaRepository<OrderEntity, UUID> {}

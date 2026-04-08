@@ -10,6 +10,8 @@ spring:
       port: 6379
       database: 0
       connect-timeout: 2s
+  mongodb:
+    uri: mongodb://admin:admin@mongo:27017/orderdb?authSource=admin
   application:
     name: order-processor
   datasource:
@@ -34,6 +36,12 @@ app:
   kafka:
     topics:
       order-created: order-created-topic
+  clickhouse:
+    datasource:
+      driver-class-name: com.clickhouse.jdbc.ClickHouseDriver
+      url: jdbc:clickhouse:http://clickhouse:8123/admin
+      username: admin
+      password: admin
 
 management:
   tracing:

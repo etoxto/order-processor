@@ -2,6 +2,7 @@ package com.etoxto.orderprocessor;
 
 import com.etoxto.dto.OrderResponse;
 import com.etoxto.orderprocessor.controller.OrderController;
+import com.etoxto.orderprocessor.service.AsyncOrderDocumentMetricsPublisher;
 import com.etoxto.orderprocessor.service.OrderService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +31,9 @@ class OrderControllerTest {
 
     @MockitoBean
     private OrderService orderService;
+
+    @MockitoBean
+    private AsyncOrderDocumentMetricsPublisher asyncOrderDocumentMetricsPublisher;
 
     @Test
     void returnOrderById_whenOrderExists() throws Exception {

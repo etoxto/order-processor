@@ -1,4 +1,4 @@
 databaseChangeLog:
   - include:
-      file: changelog/1.0.0.sql
+      file: changelog/postgresql/1.0.0.sql
       relativeToChangelogFile: true

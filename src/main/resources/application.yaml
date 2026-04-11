@@ -19,6 +19,10 @@ spring:
     url: jdbc:postgresql://postgres:5432/order_db
     username: postgres
     password: postgres
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
   liquibase:
     change-log: classpath:/db/db.changelog-master.yaml
     enabled: true
@@ -37,13 +41,18 @@ app:
     topics:
       order-created: order-created-topic
   clickhouse:
+    enabled: true
     datasource:
       driver-class-name: com.clickhouse.jdbc.ClickHouseDriver
-      url: jdbc:clickhouse:http://clickhouse:8123/admin
+      url: jdbc:clickhouse://clickhouse:8123/admin
       username: admin
       password: admin
 
 management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
   tracing:
     sampling:
       probability: 1.0

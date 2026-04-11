@@ -1,38 +1,29 @@
 package com.etoxto.orderprocessor.config;
 
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.boot.jdbc.autoconfigure.DataSourceProperties;
+import com.zaxxer.hikari.HikariDataSource;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.jdbc.core.simple.JdbcClient;
 
-import javax.sql.DataSource;
-
 @Configuration
+@ConditionalOnProperty(value = "app.clickhouse.enabled", havingValue = "true", matchIfMissing = true)
 public class ClickHouseConfig {
 
     @Bean
-    @ConfigurationProperties("app.clickhouse.datasource")
-    public DataSourceProperties clickHouseDataSourceProperties() {
-        return new DataSourceProperties();
-    }
-
-    @Bean
-    public DataSource clickHouseDataSource(
-            @Qualifier("clickHouseDataSourceProperties")
-            DataSourceProperties properties
-    ) {
-        return properties
-                .initializeDataSourceBuilder()
-                .build();
-    }
-
-    @Bean
     public JdbcClient clickHouseJdbcClient(
-            @Qualifier("clickHouseDataSource")
-            DataSource dataSource
+            @Value("${app.clickhouse.datasource.url}") String url,
+            @Value("${app.clickhouse.datasource.username}") String username,
+            @Value("${app.clickhouse.datasource.password}") String password,
+            @Value("${app.clickhouse.datasource.driver-class-name}") String driverClassName
     ) {
-        return JdbcClient.create(dataSource);
+        HikariDataSource ds = new HikariDataSource();
+        ds.setJdbcUrl(url);
+        ds.setUsername(username);
+        ds.setPassword(password);
+        ds.setDriverClassName(driverClassName);
+
+        return JdbcClient.create(ds);
     }
 }
